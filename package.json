@@ -18,7 +18,8 @@
     "zip": "npm run sync:assets && wxt zip",
     "zip:firefox": "npm run sync:assets && wxt zip -b firefox",
     "compile": "tsc --noEmit",
-    "postinstall": "npm run sync:assets && wxt prepare"
+    "postinstall": "npm run sync:assets && wxt prepare",
+    "test:pierre": "tsx --test scripts/test-pierre.ts"
   },
   "dependencies": {
     "@iconify-json/vscode-icons": "^1.2.45",

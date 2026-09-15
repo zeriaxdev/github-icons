@@ -12,7 +12,8 @@ export type ThemeId =
   | 'mizu'
   | 'icons-maintained'
   | 'jetbrains'
-  | 'charmed';
+  | 'charmed'
+  | 'pierre';
 
 export type MaterialPackId = 'default' | Exclude<IconPackValue, ''>;
 
@@ -21,6 +22,8 @@ export type CharmedPackId =
   | 'charmed-light'
   | 'charmed-soft'
   | 'charmed-warm';
+
+export type PierrePackId = 'pierre' | 'pierre-standard' | 'pierre-minimal';
 
 export type ThemePackId =
   | MaterialPackId
@@ -32,7 +35,8 @@ export type ThemePackId =
   | 'mizu'
   | 'icons-maintained'
   | 'jetbrains'
-  | CharmedPackId;
+  | CharmedPackId
+  | PierrePackId;
 
 export interface IconQuery {
   filename: string;

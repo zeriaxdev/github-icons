@@ -6,7 +6,7 @@ Learn more at [githubicons.com](https://githubicons.com/).
 
 ## Icon Themes
 
-Choose from ten icon themes in the extension popup:
+Choose from eleven icon themes in the extension popup:
 
 | Theme | Icons | Source |
 |-------|-------|--------|
@@ -20,6 +20,9 @@ Choose from ten icon themes in the extension popup:
 | **Icons - Maintained** | 750+ | [yusifaliyevpro/vscode-icons](https://github.com/yusifaliyevpro/vscode-icons) |
 | **JetBrains** | 90+ | [ardonplay/vscode-jetbrains-icon-theme](https://github.com/ardonplay/vscode-jetbrains-icon-theme) |
 | **Charmed** | 240+ × 4 variants (Base, Light, Soft, Warm) | [littensy/charmed-icons](https://github.com/littensy/charmed-icons) |
+| **Pierre Icons** | Complete (color), Standard (monochrome), Minimal; light/dark variants | [pierrecomputer/vscode-icons](https://github.com/pierrecomputer/vscode-icons) |
+
+Pierre file icons are MIT licensed. Their copyright and license notice is retained in `src/data/pierre/LICENSE.md` and packaged as `licenses/pierre-icons-MIT.txt`.
 
 ## Install
 

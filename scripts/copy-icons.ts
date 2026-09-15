@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildMaterialThemeManifests, buildVscodeIconsManifest, buildSetiManifest, buildSymbolsManifest, buildCatppuccinManifest, buildGreatIconsManifest, buildMizuManifest, buildIconsMaintainedManifest, buildJetBrainsManifest, buildCharmedManifest, ALL_THEME_PACKS } from '../src/icon-engine/manifest-builder';
+import { buildMaterialThemeManifests, buildVscodeIconsManifest, buildSetiManifest, buildSymbolsManifest, buildCatppuccinManifest, buildGreatIconsManifest, buildMizuManifest, buildIconsMaintainedManifest, buildJetBrainsManifest, buildCharmedManifest, buildPierreManifest, ALL_THEME_PACKS } from '../src/icon-engine/manifest-builder';
 import type { CharmedVariant } from '../src/icon-engine/manifest-builder';
 import type { Manifest } from 'material-icon-theme';
 
@@ -32,6 +32,12 @@ const charmedVariants: { pack: string; variant: CharmedVariant; dir: string }[] 
   { pack: 'charmed-light', variant: 'light', dir: 'light' },
   { pack: 'charmed-soft', variant: 'soft', dir: 'soft' },
   { pack: 'charmed-warm', variant: 'warm', dir: 'warm' },
+];
+
+const pierreTiers = [
+  { pack: 'pierre', tier: 'complete' },
+  { pack: 'pierre-standard', tier: 'default' },
+  { pack: 'pierre-minimal', tier: 'minimal' },
 ];
 
 interface IconifyData {
@@ -198,6 +204,10 @@ async function main() {
     pack,
     ...buildCharmedManifest(resolve(projectRoot, `src/data/charmed/${dir}/theme.json`), variant),
   }));
+  const pierreBuilds = pierreTiers.map(({ pack, tier }) => ({
+    pack,
+    ...buildPierreManifest(resolve(projectRoot, `src/data/pierre/icons/theme-${tier}.json`)),
+  }));
   const allManifests: Record<string, Manifest> = {
     ...materialManifests,
     'vscode-icons': vscodeIconsManifest,
@@ -209,6 +219,7 @@ async function main() {
     'icons-maintained': iconsMaintainedManifest as Manifest,
     jetbrains: jetbrainsManifest as Manifest,
     ...Object.fromEntries(charmedBuilds.map(({ pack, manifest }) => [pack, manifest as Manifest])),
+    ...Object.fromEntries(pierreBuilds.map(({ pack, manifest }) => [pack, manifest as Manifest])),
   };
 
   assertAllIconsReachable(allManifests);
@@ -255,6 +266,15 @@ async function main() {
       ),
     ),
   );
+
+  // Tiers share SVG files; copy each asset once.
+  const pierreSources = new Map(pierreBuilds.flatMap(({ iconSources }) => [...iconSources]));
+  await Promise.all([...pierreSources].map(([name, source]) =>
+    copyFile(source, resolve(iconsTargetDir, name)),
+  ));
+  const licensesDir = resolve(projectRoot, 'public/licenses');
+  await mkdir(licensesDir, { recursive: true });
+  await copyFile(resolve(projectRoot, 'src/data/pierre/LICENSE.md'), resolve(licensesDir, 'pierre-icons-MIT.txt'));
 
   await rm(manifestsTargetDir, { force: true, recursive: true });
   await mkdir(manifestsTargetDir, { recursive: true });

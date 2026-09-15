@@ -30,6 +30,9 @@ export const ALL_THEME_PACKS: readonly ThemePackId[] = [
   'charmed-light',
   'charmed-soft',
   'charmed-warm',
+  'pierre',
+  'pierre-standard',
+  'pierre-minimal',
 ];
 
 function normalizeIconPath(iconPath: string): string {
@@ -717,6 +720,7 @@ export function buildCatppuccinManifest(themeJsonPath: string): { manifest: Mani
 }
 
 interface PathThemeRawManifest {
+  light?: Manifest['light'];
   iconDefinitions: Record<string, { iconPath: string }>;
   file: string;
   folder: string;
@@ -733,6 +737,7 @@ interface PathThemeRawManifest {
 function buildPrefixedPathManifest(
   themeJsonPath: string,
   prefix: string,
+  includeLight = false,
 ): { manifest: Manifest; iconSources: Map<string, string> } {
   const raw: PathThemeRawManifest = JSON.parse(readFileSync(themeJsonPath, 'utf-8'));
   const themeDir = path.dirname(themeJsonPath);
@@ -783,6 +788,7 @@ function buildPrefixedPathManifest(
     fileExtensions: raw.fileExtensions,
     fileNames: raw.fileNames,
     languageIds: raw.languageIds ?? {},
+    ...(includeLight && raw.light ? { light: raw.light } : {}),
   };
 
   const referenced = collectReferencedIconIds(manifest);
@@ -833,4 +839,11 @@ export function buildCharmedManifest(
   // variants, so the prefix must be variant-specific to avoid collisions in
   // the flat public/icons directory.
   return buildPrefixedPathManifest(themeJsonPath, `charmed${variant}`);
+}
+
+// --- Pierre ---
+
+export function buildPierreManifest(themeJsonPath: string): { manifest: Manifest; iconSources: Map<string, string> } {
+  // All tiers share filenames; dark/light SVGs already have distinct names.
+  return buildPrefixedPathManifest(themeJsonPath, 'pierre', true);
 }

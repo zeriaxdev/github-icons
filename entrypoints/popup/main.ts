@@ -1,7 +1,7 @@
 import './style.css';
 
 import { activeIconPack, extensionEnabled } from '../../src/storage/settings';
-import type { CharmedPackId, MaterialPackId, ThemeId, ThemePackId } from '../../src/icon-engine/types';
+import type { CharmedPackId, MaterialPackId, PierrePackId, ThemeId, ThemePackId } from '../../src/icon-engine/types';
 
 const TOP_LEVEL_THEMES: { value: ThemeId; label: string }[] = [
   { value: 'material', label: 'Material Icon Theme' },
@@ -14,6 +14,7 @@ const TOP_LEVEL_THEMES: { value: ThemeId; label: string }[] = [
   { value: 'icons-maintained', label: 'Icons - Maintained' },
   { value: 'jetbrains', label: 'JetBrains' },
   { value: 'charmed', label: 'Charmed' },
+  { value: 'pierre', label: 'Pierre Icons' },
 ];
 
 const MATERIAL_SUB_PACKS: { value: MaterialPackId; label: string }[] = [
@@ -37,11 +38,18 @@ const CHARMED_SUB_PACKS: { value: CharmedPackId; label: string }[] = [
   { value: 'charmed-warm', label: 'Warm' },
 ];
 
+const PIERRE_SUB_PACKS: { value: PierrePackId; label: string }[] = [
+  { value: 'pierre', label: 'Complete (Color)' },
+  { value: 'pierre-standard', label: 'Standard (Monochrome)' },
+  { value: 'pierre-minimal', label: 'Minimal' },
+];
+
 // Themes whose variants are selected via the secondary "Variant" dropdown.
 // The first sub-pack is the default the theme falls back to.
 const SUB_PACKS: Partial<Record<ThemeId, { value: ThemePackId; label: string }[]>> = {
   material: MATERIAL_SUB_PACKS,
   charmed: CHARMED_SUB_PACKS,
+  pierre: PIERRE_SUB_PACKS,
 };
 
 // Themes that map 1:1 to a single pack (no variant dropdown).
